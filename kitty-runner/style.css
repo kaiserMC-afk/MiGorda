@@ -1,0 +1,1259 @@
+/* ==================================================
+   RESET
+================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+
+:root {
+  --pink: #ff8fba;
+  --pink-dark: #ed6ea0;
+  --pink-light: #fff0f7;
+  --cream: #fffafc;
+  --text: #6c4054;
+
+  --sky-top: #bfe9ff;
+  --sky-bottom: #fff2fa;
+
+  --ground: #fff4d9;
+  --ground-line: #f2c5d8;
+}
+
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+
+  font-family:
+    "Trebuchet MS",
+    "Segoe UI",
+    sans-serif;
+
+  color: var(--text);
+
+  background: #fff4f8;
+}
+
+
+body {
+  overflow: hidden;
+}
+
+
+button {
+  font: inherit;
+}
+
+
+.hidden {
+  display: none !important;
+}
+
+
+/* ==================================================
+   CONTENEDORES PRINCIPALES
+================================================== */
+
+.page,
+.game-screen {
+  width: 100vw;
+  height: 100vh;
+}
+
+
+/* ==================================================
+   REGALO
+================================================== */
+
+.gift-button {
+  position: fixed;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  border: 0;
+
+  background: transparent;
+
+  cursor: pointer;
+
+  font-size: 8rem;
+
+  filter:
+    drop-shadow(
+      0 12px 20px
+      rgba(190, 88, 128, .22)
+    );
+
+  animation:
+    giftFloat 1.8s ease-in-out infinite;
+
+  z-index: 20;
+}
+
+
+.gift-button:hover {
+  transform:
+    translate(-50%, -50%)
+    scale(1.08);
+}
+
+
+.gift-ribbon {
+  position: absolute;
+
+  font-size: 3rem;
+
+  left: 50%;
+  top: -15px;
+
+  transform: translateX(-50%);
+}
+
+
+.gift-sparkle {
+  position: absolute;
+
+  right: -15px;
+  top: 10px;
+
+  color: #ffd05c;
+
+  font-size: 2rem;
+}
+
+
+@keyframes giftFloat {
+
+  0%,
+  100% {
+    margin-top: 0;
+  }
+
+  50% {
+    margin-top: -12px;
+  }
+
+}
+
+
+/* ==================================================
+   WELCOME
+================================================== */
+
+.screen {
+  position: fixed;
+
+  inset: 0;
+
+  display: grid;
+
+  place-items: center;
+
+  padding: 24px;
+
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(255,255,255,.95),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 80% 70%,
+      rgba(255,197,222,.45),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #ffe9f3,
+      #fff9fc
+    );
+
+  z-index: 15;
+}
+
+
+.welcome-card {
+  width: min(650px, 92vw);
+
+  padding:
+    34px
+    42px
+    38px;
+
+  position: relative;
+
+  overflow: hidden;
+
+  text-align: center;
+
+  border:
+    3px solid
+    #ffd0e1;
+
+  border-radius: 34px;
+
+  background:
+    rgba(255,255,255,.94);
+
+  box-shadow:
+    0 25px 80px
+    rgba(192, 93, 135, .2);
+}
+
+
+.welcome-card::before,
+.welcome-card::after {
+  content: "";
+
+  position: absolute;
+
+  width: 180px;
+  height: 180px;
+
+  border-radius: 50%;
+
+  background: #fff0f7;
+
+  z-index: -1;
+}
+
+
+.welcome-card::before {
+  left: -90px;
+  top: -80px;
+}
+
+
+.welcome-card::after {
+  right: -90px;
+  bottom: -100px;
+}
+
+
+/* ==================================================
+   IMAGEN WELCOME
+================================================== */
+
+.kitty-image-slot {
+  width: 180px;
+  height: 150px;
+
+  margin:
+    0 auto
+    12px;
+
+  border-radius: 24px;
+
+  border:
+    2px dashed
+    #f5b5ce;
+
+  background: #fff5f9;
+
+  display: grid;
+
+  place-items: center;
+
+  overflow: hidden;
+}
+
+
+.kitty-image-slot img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+
+.image-placeholder {
+  padding: 20px;
+
+  color: #c47a9b;
+
+  font-size: .85rem;
+}
+
+
+.kitty-image-slot img:not([src=""])
++ .image-placeholder {
+  display: none;
+}
+
+
+/* ==================================================
+   TEXTOS WELCOME
+================================================== */
+
+.tiny-title {
+  margin: 6px 0;
+
+  font-size: .72rem;
+
+  font-weight: 800;
+
+  letter-spacing: .18em;
+
+  color: #df8bad;
+}
+
+
+h1 {
+  margin:
+    8px 0
+    14px;
+
+  font-size:
+    clamp(
+      2rem,
+      5vw,
+      3.3rem
+    );
+
+  color: #d95d8f;
+
+  line-height: 1.05;
+}
+
+
+.welcome-text {
+  font-size: 1.08rem;
+
+  line-height: 1.65;
+
+  margin:
+    0 auto
+    12px;
+}
+
+
+.hint {
+  font-size: .86rem;
+
+  color: #a56b85;
+}
+
+
+/* ==================================================
+   BOTONES
+================================================== */
+
+.pink-button {
+  border: 0;
+
+  padding:
+    13px
+    30px;
+
+  border-radius: 999px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--pink),
+      var(--pink-dark)
+    );
+
+  box-shadow:
+    0 8px 20px
+    rgba(237,110,160,.28);
+
+  cursor: pointer;
+
+  font-weight: 800;
+
+  transition: .2s;
+}
+
+
+.pink-button:hover {
+  transform:
+    translateY(-2px)
+    scale(1.03);
+}
+
+/* ==================================================
+   BOTÓN VOLVER AL INICIO
+================================================== */
+
+.return-home-button {
+
+    position: fixed;
+
+    top: 28px;
+    left: 32px;
+
+    z-index: 100;
+
+    padding: 9px 15px;
+
+    border: 1px solid #e8a8bd;
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, .88);
+
+    color: #c85e7d;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: .5px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 15px
+        rgba(200, 94, 125, .12);
+
+    transition:
+        transform .25s ease,
+        background .25s ease,
+        box-shadow .25s ease;
+}
+
+
+/* AL PASAR EL MOUSE */
+
+.return-home-button:hover {
+
+    background: #fff0f5;
+
+    transform: translateX(3px);
+
+    box-shadow:
+        0 8px 20px
+        rgba(200, 94, 125, .18);
+}
+
+
+/* AL HACER CLICK */
+
+.return-home-button:active {
+
+    transform:
+        translateX(3px)
+        scale(.96);
+}
+
+
+/* ==================================================
+   MÓVIL
+================================================== */
+
+@media (max-width: 600px) {
+
+    .return-home-button {
+
+        top: 18px;
+        left: 18px;
+
+        padding: 8px 12px;
+
+        font-size: 11px;
+    }
+
+}
+
+
+/* ==================================================
+   DECORACIONES
+================================================== */
+
+.decor {
+  position: absolute;
+
+  pointer-events: none;
+}
+
+
+.decor-star {
+  color: #f8c94c;
+
+  font-size: 2rem;
+
+  animation:
+    twinkle 1.5s ease-in-out infinite;
+}
+
+
+.decor-heart {
+  color: #f28bad;
+
+  font-size: 2rem;
+
+  animation:
+    heartFloat 2.2s ease-in-out infinite;
+}
+
+
+.s1 {
+  left: 35px;
+  top: 80px;
+}
+
+
+.s2 {
+  right: 45px;
+  top: 35px;
+
+  animation-delay: .5s;
+}
+
+
+.h1 {
+  left: 70px;
+  bottom: 35px;
+}
+
+
+.h2 {
+  right: 75px;
+  bottom: 70px;
+
+  animation-delay: .7s;
+}
+
+
+@keyframes twinkle {
+
+  50% {
+    transform:
+      scale(1.35)
+      rotate(15deg);
+
+    opacity: .55;
+  }
+
+}
+
+
+@keyframes heartFloat {
+
+  50% {
+    transform:
+      translateY(-10px);
+  }
+
+}
+
+
+/* ==================================================
+   GAME
+================================================== */
+
+.game-screen {
+  position: relative;
+
+  background:
+    var(--sky-bottom);
+}
+
+
+/* ==================================================
+   HUD
+================================================== */
+
+.hud {
+  position: absolute;
+
+  z-index: 10;
+
+  right: 24px;
+  top: 20px;
+}
+
+
+.hud-pill {
+  padding:
+    9px
+    16px;
+
+  border:
+    2px solid
+    rgba(255,255,255,.85);
+
+  border-radius: 999px;
+
+  background:
+    rgba(255,255,255,.72);
+
+  backdrop-filter:
+    blur(8px);
+
+  color: #b2557c;
+
+  font-weight: 900;
+
+  box-shadow:
+    0 6px 20px
+    rgba(160, 91, 119, .1);
+}
+
+
+/* ==================================================
+   COUNTDOWN
+================================================== */
+
+.countdown {
+  position: absolute;
+
+  z-index: 30;
+
+  inset: 0;
+
+  display: grid;
+
+  place-items: center;
+
+  font-size:
+    clamp(
+      6rem,
+      18vw,
+      11rem
+    );
+
+  font-weight: 1000;
+
+  color: #e9679b;
+
+  text-shadow:
+    0 8px 0 #fff,
+    0 15px 30px
+    rgba(185, 70, 119, .2);
+
+  background:
+    rgba(255,255,255,.18);
+}
+
+
+/* ==================================================
+   WORLD
+================================================== */
+
+.world {
+  position: absolute;
+
+  inset: 0;
+
+  overflow: hidden;
+
+  touch-action: manipulation;
+}
+
+
+/* ==================================================
+   SKY
+================================================== */
+
+.sky {
+  position: absolute;
+
+  inset:
+    0
+    0
+    115px
+    0;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      to bottom,
+      var(--sky-top),
+      var(--sky-bottom)
+    );
+}
+
+
+.sun {
+  position: absolute;
+
+  width: 85px;
+  height: 85px;
+
+  right: 12%;
+  top: 12%;
+
+  border-radius: 50%;
+
+  background: #ffeaa5;
+
+  box-shadow:
+    0 0 50px
+    rgba(255, 220, 123, .6);
+}
+
+
+/* ==================================================
+   MONTAÑAS
+================================================== */
+
+.mountain {
+  position: absolute;
+
+  bottom: -4px;
+
+  width: 0;
+  height: 0;
+
+  border-left:
+    180px solid transparent;
+
+  border-right:
+    180px solid transparent;
+
+  border-bottom:
+    190px solid #c4e6d2;
+}
+
+
+.mountain-back {
+  left: 3%;
+
+  transform:
+    scale(1.4);
+
+  opacity: .72;
+}
+
+
+.mountain-front {
+  right: 10%;
+
+  transform:
+    scale(1.65);
+
+  border-bottom-color:
+    #aad5c4;
+
+  opacity: .7;
+}
+
+
+/* ==================================================
+   NUBES
+================================================== */
+
+.cloud-layer {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+}
+
+
+.cloud {
+  position: absolute;
+
+  width: 300px;
+  height: 250px;
+
+  object-fit: contain;
+
+  opacity: .9;
+
+  will-change:
+    transform;
+}
+
+
+.cloud img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+
+.cloud-placeholder {
+  position: absolute;
+
+  width: 90px;
+  height: 28px;
+
+  border-radius: 30px;
+
+  background:
+    rgba(255,255,255,.85);
+
+  box-shadow:
+    22px -12px 0
+      rgba(255,255,255,.85),
+
+    47px 0 0
+      rgba(255,255,255,.85);
+
+  will-change:
+    transform;
+}
+
+
+/* ==================================================
+   GROUND
+================================================== */
+
+.ground {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 115px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      #fff5dc,
+      #ffeac9
+    );
+}
+
+
+.ground-line {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 6px;
+
+  background:
+    var(--ground-line);
+}
+
+
+.ground-pattern {
+  position: absolute;
+
+  inset:
+    22px
+    0
+    0
+    0;
+
+  opacity: .5;
+
+  background-image:
+    radial-gradient(
+      #efb9cd
+      1.5px,
+      transparent 1.5px
+    );
+
+  background-size:
+    38px
+    22px;
+}
+
+
+/* ==================================================
+   JUGADOR
+================================================== */
+
+.player {
+  position: absolute;
+
+  left: 12%;
+
+  bottom: 115px;
+
+  width: 95px;
+  height: 95px;
+
+  z-index: 5;
+
+  display: grid;
+
+  place-items: center;
+
+  will-change: transform;
+}
+
+
+.player img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  image-rendering: auto;
+}
+
+
+#playerRun {
+  display: block;
+}
+
+
+#playerJump {
+  display: none;
+}
+
+
+.player.jumping #playerRun {
+  display: none;
+}
+
+
+.player.jumping #playerJump {
+  display: block;
+}
+
+
+.asset-fallback {
+  display: none;
+
+  font-size: 4rem;
+}
+
+
+/* ==================================================
+   CONTENEDOR DE OBJETOS
+================================================== */
+
+#objects {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+}
+
+
+/* ==================================================
+   OBSTÁCULOS
+================================================== */
+
+.obstacle,
+.cinnamonroll,
+.finish {
+  position: absolute;
+}
+
+
+.obstacle {
+  position: absolute;
+
+  bottom: 115px;
+
+  z-index: 4;
+
+  width: 105px;
+  height: 105px;
+
+  will-change: transform;
+}
+
+.obstacle img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  display: block;
+
+  transform:
+    translateY(10px)
+    scale(1.18);
+
+  transform-origin: center bottom;
+}
+
+
+.obstacle.large {
+  width: 92px;
+  height: 105px;
+}
+
+
+.obstacle img,
+.cinnamonroll img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+
+/* ==================================================
+   CINNAMOROLL
+================================================== */
+
+.cinnamonroll {
+  z-index: 4;
+
+  width: 100px;
+  height: 100px;
+
+  will-change:
+    transform;
+}
+
+
+.cinnamoroll-fallback {
+  position: absolute;
+
+  inset: 0;
+
+  display: grid;
+
+  place-items: center;
+}
+
+
+/* ==================================================
+   META
+================================================== */
+
+.finish {
+  right: 7%;
+
+  bottom: 115px;
+
+  width: 18px;
+  height: 145px;
+
+  z-index: 4;
+}
+
+
+.finish-pole {
+  position: absolute;
+
+  bottom: 0;
+  left: 7px;
+
+  width: 5px;
+  height: 145px;
+
+  background: #d47c9e;
+}
+
+
+.finish-flag {
+  position: absolute;
+
+  left: 10px;
+  top: 8px;
+
+  width: 110px;
+
+  padding:
+    8px
+    10px;
+
+  border-radius:
+    4px
+    12px
+    12px
+    4px;
+
+  background: #ff9fc2;
+
+  color: white;
+
+  font-weight: 900;
+
+  box-shadow:
+    0 4px 10px
+    rgba(180, 83, 120, .18);
+}
+
+
+.finish-bow {
+  position: absolute;
+
+  left: -17px;
+  top: -28px;
+
+  font-size: 2rem;
+}
+
+
+/* ==================================================
+   MENSAJE FINAL
+================================================== */
+
+.game-message {
+  position: absolute;
+
+  z-index: 50;
+
+  inset: 0;
+
+  display: grid;
+
+  place-items: center;
+
+  background:
+    rgba(255, 241, 248, .55);
+
+  backdrop-filter:
+    blur(5px);
+}
+
+
+.game-message-card {
+  width:
+    min(480px, 90vw);
+
+  padding: 34px;
+
+  text-align: center;
+
+  border:
+    3px solid
+    #ffd0e1;
+
+  border-radius: 30px;
+
+  background: white;
+
+  box-shadow:
+    0 20px 60px
+    rgba(175, 83, 120, .2);
+}
+
+
+.game-message h2 {
+  margin: 8px 0;
+
+  color: #d95d8f;
+
+  font-size: 2.8rem;
+}
+
+
+.message-sparkles {
+  color: #f1c64b;
+
+  font-size: 1.7rem;
+}
+
+
+/* ==================================================
+   RESPONSIVE
+================================================== */
+
+@media (max-width: 650px) {
+
+  .welcome-card {
+    padding:
+      25px
+      20px
+      28px;
+  }
+
+
+  .kitty-image-slot {
+    width: 140px;
+    height: 115px;
+  }
+
+
+  .hud {
+    right: 12px;
+    top: 12px;
+  }
+
+
+  .player {
+    left: 10%;
+
+    width: 64px;
+    height: 64px;
+  }
+
+
+  .obstacle {
+    width: 50px;
+    height: 68px;
+  }
+
+
+  .obstacle.large {
+    width: 75px;
+    height: 88px;
+  }
+
+  /* =========================================================
+   BOTÓN VOLVER AL INICIO
+========================================================= */
+
+.return-home-button {
+
+    margin-top: 16px;
+
+    padding: 10px 20px;
+
+    border: 1px solid #f3b4c9;
+    border-radius: 25px;
+
+    background: rgba(255, 255, 255, .85);
+
+    color: #c95d82;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: .6px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 15px rgba(200, 90, 125, .10);
+
+    transition:
+        transform .25s ease,
+        background .25s ease,
+        box-shadow .25s ease;
+}
+
+
+.return-home-button:hover {
+
+    background: #fff0f5;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(200, 90, 125, .16);
+}
+
+
+.return-home-button:active {
+
+    transform: scale(.96);
+
+}
+
+  
+
+  
+
+  
+
+}
+
+/* Evitar selección accidental */
+* {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Kitty Runner 💗</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <audio
+  id="backgroundMusic"
+  src="musicGame/Bubblaine - Super Mario Odyssey OST.mp3"
+  loop
+  preload="auto">
+</audio>
+
+<audio
+  id="count3Sound"
+  src="Effects/count3.mp3"
+  preload="auto">
+</audio>
+
+<audio
+  id="count2Sound"
+  src="Effects/count2.mp3"
+  preload="auto">
+</audio>
+
+<audio
+  id="count1Sound"
+  src="Effects/count1.mp3"
+  preload="auto">
+</audio>
+
+<audio
+  id="goSound"
+  src="Effects/countGO.mp3"
+  preload="auto">
+</audio>
+
+<audio
+  id="jumpSound"
+  src="Effects/marioJump.mp3"
+  preload="auto">
+</audio>
+
+<audio
+  id="deathSound"
+  src="Effects/deathSound2.mp3"
+  preload="auto">
+</audio>
+
+<audio
+  id="winSound"
+  src="Effects/winSound.mp3"
+  preload="auto">
+</audio>
+
+  <main class="page">
+
+    <!-- =========================================
+         REGALO INICIAL
+    ========================================== -->
+
+    <button
+      id="giftButton"
+      class="gift-button"
+      aria-label="Abrir regalo"
+    >
+      <span class="gift-ribbon">🎀</span>
+      <span class="gift-box">🎁</span>
+      <span class="gift-sparkle">✦</span>
+    </button>
+
+
+    <!-- =========================================
+         PANTALLA DE BIENVENIDA
+    ========================================== -->
+
+    <section
+      id="welcome"
+      class="screen hidden"
+    >
+
+      <div class="welcome-card">
+
+        <div class="decor decor-star s1">✦</div>
+        <div class="decor decor-star s2">✧</div>
+
+        <div class="decor decor-heart h1">♥</div>
+        <div class="decor decor-heart h2">♡</div>
+
+
+        <div class="kitty-image-slot">
+
+          <img
+            src="images4/kittyrun.png"
+            alt="Hello Kitty"
+            onerror="this.style.display='none'"
+          >
+
+          <div class="image-placeholder">
+            Poné acá tu imagen de Hello Kitty 💗
+          </div>
+
+        </div>
+
+
+        <p class="tiny-title">
+          UNA PEQUEÑA AVENTURA PARA VOS
+        </p>
+
+
+        <h1>
+          Ayudemos a Kitty a llegar al final ♡
+        </h1>
+
+
+        <p class="welcome-text">
+          Kitty tiene un pequeño camino por delante.<br>
+          Ayudala a esquivar todos los obstáculos y llegar hasta la meta.
+        </p>
+
+
+        <p class="hint">
+          Usá <b>ESPACIO</b>, <b>↑</b> o hacé click/tap para saltar.
+        </p>
+
+
+        <button
+          id="startButton"
+          class="pink-button"
+        >
+          Comenzar ✨
+        </button>
+        
+      </div>
+
+          <!-- BOTÓN FUERA DE LA TARJETA -->
+
+    <button
+        id="returnHomeButton"
+        class="return-home-button"
+    >
+        ♡ volver al inicio
+    </button>
+
+    </section>
+
+
+    <!-- =========================================
+         JUEGO
+    ========================================== -->
+
+    <section
+      id="game"
+      class="game-screen hidden"
+    >
+
+      <!-- HUD -->
+
+      <div class="hud">
+
+        <div class="hud-pill">
+          ♡ PUNTOS
+          <span id="score">0000</span>
+        </div>
+
+      </div>
+
+
+      <!-- CUENTA REGRESIVA -->
+
+      <div
+        id="countdown"
+        class="countdown hidden"
+      >
+        3
+      </div>
+
+
+      <!-- MUNDO DEL JUEGO -->
+
+      <div
+        id="world"
+        class="world"
+      >
+
+        <!-- =====================================
+             CIELO
+        ====================================== -->
+
+        <div class="sky">
+
+          <div class="sun"></div>
+
+          <div class="mountain mountain-back"></div>
+
+          <div class="mountain mountain-front"></div>
+
+          <div
+            id="cloudLayer"
+            class="cloud-layer"
+          ></div>
+
+        </div>
+
+
+        <!-- =====================================
+             PISO
+        ====================================== -->
+
+        <div class="ground">
+
+          <div class="ground-pattern"></div>
+
+          <div class="ground-line"></div>
+
+        </div>
+
+
+        <!-- =====================================
+             KITTY
+        ====================================== -->
+
+        <div
+          id="player"
+          class="player"
+          aria-label="Kitty"
+        >
+
+          <img
+            id="playerRun"
+            src="images4/kittyrun.png"
+            alt=""
+          >
+
+          <img
+            id="playerJump"
+            src="images4/kittyjump.png"
+            alt=""
+          >
+
+          <span class="asset-fallback">
+            🐱
+          </span>
+
+        </div>
+
+
+        <!-- =====================================
+             OBJETOS / OBSTÁCULOS
+        ====================================== -->
+
+        <div id="objects"></div>
+
+
+        <!-- =====================================
+             META
+        ====================================== -->
+
+        <div
+          id="finish"
+          class="finish hidden"
+        >
+
+          <div class="finish-pole"></div>
+
+          <div class="finish-flag">
+            ♡ META ♡
+          </div>
+
+          <div class="finish-bow">
+            🎀
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- =========================================
+           MENSAJE FINAL / GAME OVER
+      ========================================== -->
+
+      <div
+        id="gameMessage"
+        class="game-message hidden"
+      >
+
+        <div class="game-message-card">
+
+          <div class="message-sparkles">
+            ✦ ♡ ✦
+          </div>
+
+
+          <h2 id="messageTitle">
+            ¡Llegaste!
+          </h2>
+
+
+          <p id="messageText">
+            Sabía que Kitty podía llegar hasta el final 💗
+          </p>
+
+
+          <button
+            id="restartButton"
+            class="pink-button"
+          >
+            Jugar de nuevo
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <script src="game.js"></script>
+
+</body>
+</html>
